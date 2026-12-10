@@ -1,0 +1,29 @@
+# Maven build output
+target/
+
+# Maven wrapper cache
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs and local runtime files
+*.log
+*.pid
+
+# Java crash reports
+hs_err_pid*
+replay_pid*
+
+# Environment and secret files
+.env
+.env.*
+*.keystore
+*.jks
