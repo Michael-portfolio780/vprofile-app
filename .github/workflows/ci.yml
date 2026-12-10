@@ -64,6 +64,7 @@ jobs:
         with:
           pollingTimeoutSec: 600
 
+<<<<<<< HEAD
       - name: Run Trivy filesystem vulnerability scan
         uses: aquasecurity/trivy-action@0.33.1
         with:
@@ -75,6 +76,8 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
+=======
+>>>>>>> 006066eeb416eb9369f07da19f527cbdb94ff72b
   docker-build-push:
     if: github.event_name == 'push'
     name: Build Docker image and push to ECR
@@ -107,6 +110,7 @@ jobs:
           IMAGE_NAME=${ECR_REGISTRY}/${ECR_REPOSITORY}
           docker build --file Docker-files/app/multistage/Dockerfile --tag ${IMAGE_NAME}:${IMAGE_TAG} .
           docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest
+<<<<<<< HEAD
           echo "ecr_registry=${ECR_REGISTRY}" >> $GITHUB_OUTPUT
           echo "ecr_image=${IMAGE_NAME}" >> $GITHUB_OUTPUT
           echo "image_tag=${IMAGE_TAG}" >> $GITHUB_OUTPUT
@@ -126,6 +130,8 @@ jobs:
           ECR_REGISTRY=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.${AWS_REGION}.amazonaws.com
           IMAGE_TAG=${GITHUB_SHA::7}
           IMAGE_NAME=${ECR_REGISTRY}/${ECR_REPOSITORY}
+=======
+>>>>>>> 006066eeb416eb9369f07da19f527cbdb94ff72b
           aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}
           docker push ${IMAGE_NAME}:${IMAGE_TAG}
           docker push ${IMAGE_NAME}:latest
